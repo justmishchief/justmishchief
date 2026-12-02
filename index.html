@@ -1,573 +1,431 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>justmishchief</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-a,button{outline:none}
-a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
-html{scroll-behavior:smooth}
-body{overflow-x:hidden;background:#10104a;color:#fff;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;transition:background .4s ease,color .4s ease}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
+<html lang="en-us"><script src="https://pygame-web.github.io/cdn/0.9.3/pythons.js" type=module id="site" data-python="python3.12" data-LINES=42 data-COLUMNS=132 data-os="vtx,snd,gui" async defer>#<!--
 
-/* PAGE */
-.page{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(700px 550px at 5% 0%,rgba(91,88,230,.32),transparent 70%),radial-gradient(650px 500px at 100% 22%,rgba(218,52,194,.14),transparent 68%),linear-gradient(180deg,#11104b 0%,#171658 48%,#241465 100%);transition:background .4s ease}
-.glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(110px);opacity:.22}
-.glow-a{width:440px;height:440px;left:-230px;top:22%;background:#5754e8}
-.glow-b{width:480px;height:480px;right:-260px;top:48%;background:#d72bc0}
-.glow-c{width:450px;height:450px;left:30%;top:82%;background:#4d42ce}
-.grain{position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")}
+print("Loading field (custom portfolio template)")
 
-/* NAV */
-.nav{position:fixed;z-index:100;top:18px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 28px));height:64px;padding:7px 9px 7px 21px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(17,16,70,.75);backdrop-filter:blur(24px);box-shadow:0 18px 70px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08);transition:all .3s ease}
-.logo{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.5px}
-.nav-links{display:flex;align-items:center;gap:6px}
-.nav-links a,.mode{padding:10px 16px;border:0;border-radius:13px;background:transparent;color:#c9c8e3;font-size:12px;font-weight:800;cursor:pointer;transition:all .25s ease}
-.nav-links a:hover{color:#fff;background:rgba(255,255,255,.09)}
-.mode{background:#fff;color:#151241;font-weight:900}
-.mode:hover{transform:translateY(-1px)}
+import sys
+import asyncio
+import platform
+from pathlib import Path
 
-/* HERO */
-.hero{min-height:100vh;padding:155px 24px 100px;display:flex;align-items:center;justify-content:center;position:relative}
-.hero-inner{width:min(1250px,100%);position:relative;text-align:center}
-.hero-title{position:relative;z-index:3;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(65px,12.8vw,150px);line-height:.92;letter-spacing:-.035em;font-weight:800;text-transform:lowercase}
-.hero-title .line{display:block}
-.hero-title .shine{display:inline-block;background:linear-gradient(105deg,#fff 10%,#e2dfff 35%,#b4abff 58%,#ff6ee8 82%,#fff 98%);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleShine 8s ease-in-out infinite;text-shadow:0 10px 40px rgba(180,171,255,.25)}
-@keyframes titleShine{0%,100%{background-position:0% center}50%{background-position:100% center}}
-.hero-punchword{margin:40px auto 0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(16px,2.8vw,28px);font-weight:800;letter-spacing:6px;color:#fff;text-transform:uppercase}
-.hero-object{position:absolute;z-index:2;border:1px solid rgba(255,255,255,.15);background:rgba(22,21,78,.75);backdrop-filter:blur(18px);box-shadow:0 25px 70px rgba(0,0,0,.25);pointer-events:none}
-.profile-object{width:210px;left:3%;top:22%;padding:18px;border-radius:24px;text-align:left;transform:rotate(-7deg);animation:profileFloat 6s ease-in-out infinite}
-@keyframes profileFloat{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-12px)}}
-.profile-top{display:flex;align-items:center;gap:11px}
-.profile-avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#6966ee,#d936bc);font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:800}
-.profile-name{font-size:14px;font-weight:800}
-.profile-handle{margin-top:3px;color:#9c9bc1;font-size:10px}
-.profile-rule{height:1px;margin:14px 0;background:rgba(255,255,255,.1)}
-.profile-tag{display:inline-block;margin:2px 2px 2px 0;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.08);color:#d2d0eb;font-size:9px;font-weight:600;text-transform:lowercase}
-.code-object{width:245px;right:4%;top:23%;overflow:hidden;border-radius:21px;transform:rotate(6deg);animation:codeFloat 7s ease-in-out infinite}
-@keyframes codeFloat{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(4deg) translateY(-14px)}}
-.window-bar{height:30px;display:flex;align-items:center;gap:5px;padding:0 12px;background:#1e1e26}
-.window-dot{width:6px;height:6px;border-radius:50%;background:#686675}
-.code-body{padding:16px;background:#121217;text-align:left;font:10px/1.8 monospace;color:#9a99b4}
-.c-pink{color:#ec57cc}.c-blue{color:#7d7bff}.c-white{color:#f0eff8}
+async def custom_site():
+    import embed
+    platform.document.body.style.background = "#081238"
 
+    platform.window.transfer.hidden = true
+    platform.window.canvas.style.visibility = "visible"
 
-/* SECTIONS */
-.section{position:relative;padding:90px 22px}
-.section-inner{width:min(1240px,100%);margin:auto}
-.section-label{margin-bottom:20px;color:#aaa9ca;font-family:'Bricolage Grotesque',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+    bundle = "field"
+    appdir = Path(f"/data/data/{bundle}")
+    appdir.mkdir(parents=True, exist_ok=True)
 
-/* ABOUT */
-.about-box{min-height:700px;position:relative;overflow:hidden;padding:76px;border-radius:54px;background:radial-gradient(500px 450px at 88% 15%,rgba(232,57,196,.55),transparent 70%),radial-gradient(500px 500px at 7% 100%,rgba(74,77,223,.65),transparent 72%),linear-gradient(135deg,#4141ca,#5941d0 55%,#713dca);box-shadow:0 45px 110px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2)}
-.about-box:before{content:"";position:absolute;inset:16px;border:1px solid rgba(255,255,255,.16);border-radius:40px;pointer-events:none}
-.about-content{position:relative;z-index:2;max-width:620px}
-.about-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(46px,6.8vw,92px);line-height:.88;letter-spacing:-.035em;font-weight:800}
-.about-copy{max-width:540px;margin-top:30px;color:#f2f1ff;font-size:16px;line-height:1.75}
-.about-copy p+p{margin-top:16px}
-.about-window{position:absolute;right:6%;bottom:8%;width:380px;overflow:hidden;border-radius:28px;background:#15151c;box-shadow:0 40px 90px rgba(13,10,60,.45);transform:rotate(-4deg);transition:transform .4s ease}
-.about-window:hover{transform:rotate(-2deg) translateY(-8px)}
-.window-header{height:42px;display:flex;align-items:center;gap:6px;padding:0 15px;border-bottom:1px solid #282833}
-.about-window-body{padding:24px}
-.about-avatar{width:65px;height:65px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#6462ed,#df38bf);font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800}
-.about-name{margin-top:14px;font-size:20px;font-weight:800}
-.about-handle{margin-top:3px;color:#878696;font-size:11px}
-.about-mini-copy{max-width:290px;margin-top:17px;color:#b7b6c5;font-size:13px;line-height:1.65}
-.about-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.about-tag{padding:7px 10px;border-radius:9px;background:#23232c;color:#cfcedd;font-size:10px;font-weight:600}
+    if platform.window.location.host.find('.itch.zone')>0:
+        import zipfile
+        async with platform.fopen("site/field/build/web/field.apk", "rb") as archive:
+            with zipfile.ZipFile(archive) as zip_ref:
+                zip_ref.extractall(appdir.as_posix())
+    else:
+        import tarfile
+        async with platform.fopen("site/field/build/web/field.tar.gz", "rb") as archive:
+            tar = tarfile.open(fileobj=archive, mode="r:gz")
+            tar.extractall(path=appdir.as_posix(), filter='tar')
+            tar.close()
 
-/* WORK */
-.work{padding-top:120px}
-.work-intro{margin-bottom:48px}
-.work-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(46px,6.8vw,94px);line-height:.9;letter-spacing:-.035em;font-weight:800}
-.work-stage{position:relative;overflow:hidden;padding:64px;border-radius:54px;background:radial-gradient(500px 400px at 72% 10%,rgba(225,49,193,.45),transparent 68%),radial-gradient(550px 500px at 10% 95%,rgba(70,71,220,.6),transparent 72%),linear-gradient(135deg,#2727a0,#3737c9 48%,#6b3dca);box-shadow:0 45px 110px rgba(0,0,0,.25)}
-.work-heading{margin-bottom:44px}
-.work-heading h3{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(38px,5.2vw,72px);line-height:.9;letter-spacing:-.035em;font-weight:800}
-.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
-.proj{display:block;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:#14141a;box-shadow:0 25px 60px rgba(9,8,48,.4);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.proj:hover{transform:translateY(-8px);box-shadow:0 35px 80px rgba(8,7,44,.55)}
-.proj-body{padding:24px}
-.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.proj-name{font-size:17px;font-weight:800}
-.proj-desc{margin-top:16px;color:#b7b6c5;font-size:13px;line-height:1.6}
-.proj-status{display:inline-block;margin-top:16px;padding:5px 11px;border-radius:999px;background:rgba(121,233,167,.14);color:#79e9a7;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
-.proj-status.wip{background:rgba(255,196,87,.14);color:#ffc457}
-.tech-stack{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.tech-tag{padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.08);color:#c4c2e6;font-size:10px;font-weight:700;letter-spacing:.3px}
-.project-arrow{width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:#252530;color:#fff}
+    platform.run_main(PyConfig, loaderhome= appdir / "assets", loadermain=None)
 
-/* CONTACT */
-.internet{padding-top:120px}
-.internet-box{min-height:730px;position:relative;overflow:hidden;padding:72px;border-radius:54px;background:radial-gradient(430px 430px at 76% 53%,rgba(82,79,221,.26),transparent 72%),radial-gradient(400px 350px at 91% 92%,rgba(213,47,191,.27),transparent 70%),#19184e;border:1px solid rgba(255,255,255,.1);box-shadow:0 45px 110px rgba(0,0,0,.2)}
-.internet-box:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;opacity:.35}
-.find-header{position:relative;z-index:6;max-width:540px}
-.find-header h2{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(46px,6.5vw,88px);line-height:.88;letter-spacing:-.035em;font-weight:800}
-.find-sub{margin-top:20px;color:#b1b0cf;font-size:14px;line-height:1.6}
-.find-hint{margin-top:14px;color:#8d8cb3;font-size:11px;letter-spacing:1px}
-.orbit{position:absolute;z-index:3;top:50%;right:5%;width:520px;height:520px;transform:translateY(-48%)}
-.orbit-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(128,125,238,.3);pointer-events:none}
-.orbit-ring.o1{width:260px;height:260px}
-.orbit-ring.o2{width:380px;height:380px;border-style:solid;border-color:rgba(219,71,199,.16)}
-.orbit-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:125px;height:125px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;border-radius:36px;background:radial-gradient(circle at 35% 25%,#7976f1,#4b46c6 58%,#30277e);border:1px solid rgba(255,255,255,.25);box-shadow:0 0 80px rgba(91,86,226,.45),0 25px 65px rgba(0,0,0,.3);animation:coreBreath 5s ease-in-out infinite}
-@keyframes coreBreath{0%,100%{transform:translate(-50%,-50%) rotate(-2deg)}50%{transform:translate(-50%,-53%) rotate(2deg)}}
-.core-symbol{font-size:18px;margin-bottom:6px}
-.core-name{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:800;letter-spacing:1px}
-.core-small{margin-top:3px;color:#d2d0f3;font-size:9px}
-.orbit-track{position:absolute;inset:0;animation:orbSpin 70s linear infinite}
-.orb{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateX(190px)}
-.orb-in{position:absolute;left:0;top:0;animation:orbUnspin 70s linear infinite}
-@keyframes orbSpin{to{transform:rotate(360deg)}}
-@keyframes orbUnspin{from{transform:translate(-50%,-50%) rotate(calc(var(--a) * -1))}to{transform:translate(-50%,-50%) rotate(calc(var(--a) * -1 - 360deg))}}
-.orbit:hover .orbit-track,.orbit:hover .orb-in{animation-play-state:paused}
-.orb-card{display:flex;align-items:center;gap:11px;width:160px;padding:12px 14px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04));backdrop-filter:blur(17px);box-shadow:0 20px 50px rgba(0,0,0,.22);transition:transform .3s ease,background .3s ease,border-color .3s ease}
-.orb-card:hover{transform:translateY(-6px) scale(1.06);background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
-.orb-icon{width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.12);color:#e7e6f5;font-size:13px;font-weight:800}
-.orb-name{display:block;color:#fff;font-size:12px;font-weight:800}
-.orb-sub{display:block;margin-top:2px;color:#b1b0cf;font-size:10px;font-weight:600}
+    while embed.counter()<0:
+        await asyncio.sleep(.1)
 
-/* GUESTBOOK */
-.guestbook-section{padding:60px 22px 40px}
-.guestbook-box{max-width:680px;margin:0 auto;padding:42px 36px;border-radius:36px;background:rgba(22,21,78,.75);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(20px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.guestbook-title{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800}
-.guestbook-desc{margin-top:10px;color:#c4c2e6;font-size:13px;line-height:1.6}
-.guestbook-form{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
-.guestbook-input{flex:1;min-width:220px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(12,12,40,.6);color:#fff;font-size:13px;outline:none;transition:border-color .3s ease}
-.guestbook-input:focus{border-color:#7049d7}
-.guestbook-btn{padding:14px 24px;border-radius:14px;border:0;background:#fff;color:#151241;font-size:12px;font-weight:800;cursor:pointer;transition:all .3s ease}
-.guestbook-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,255,255,.2)}
-.guestbook-status{margin-top:14px;font-size:12px;color:#79e9a7;display:none}
+    main = appdir / "assets" / "main.py"
 
-/* MINDSET & FOOTER */
-.mindset{padding:160px 24px 100px}
-.mindset-inner{width:min(1100px,100%);margin:auto;text-align:center}
-.mindset-symbol{width:54px;height:54px;margin:0 auto 26px;display:grid;place-items:center;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:16px}
-.mindset h2{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(38px,6.8vw,90px);line-height:.92;letter-spacing:-.035em;font-weight:800}
-.mindset p{margin-top:24px;color:#9594be;font-family:'Bricolage Grotesque',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
-.footer{padding:40px 22px 25px}
-.footer-box{min-height:480px;position:relative;overflow:hidden;padding:65px;display:flex;flex-direction:column;justify-content:space-between;border-radius:54px 54px 28px 28px;background:radial-gradient(500px 400px at 84% 12%,rgba(235,62,201,.7),transparent 68%),linear-gradient(135deg,#4140ce,#703dce);box-shadow:0 45px 110px rgba(0,0,0,.22)}
-.footer h2{font-family:'Bricolage Grotesque',sans-serif;position:relative;z-index:2;font-size:clamp(55px,9.5vw,130px);line-height:.84;letter-spacing:-.04em;font-weight:800}
-.footer-bottom{position:relative;z-index:2;color:#e3e2fa;font-size:14px;line-height:1.6}
-.credits{padding:22px 0 5px;text-align:center;color:#908fad;font-family:'Bricolage Grotesque',sans-serif;font-size:11px;letter-spacing:1.5px;font-weight:700}
+    # No audio in this project, so we do NOT wait for a click: it starts by itself.
+    __import__(__name__).__file__ = main
 
-.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.reveal.visible{opacity:1;transform:translateY(0)}
+    await TopLevel_async_handler.start_toplevel(platform.shell, console=window.python.config.debug)
 
-/* LIGHT MODE (bright page + same vivid colour blocks as dark) */
-body.light{background:#f6f2ff;color:#17123f}
-body.light .page{background:radial-gradient(800px 600px at 0% 0%,rgba(112,73,215,.28),transparent 70%),radial-gradient(700px 550px at 100% 18%,rgba(255,90,190,.26),transparent 68%),radial-gradient(700px 600px at 30% 100%,rgba(80,100,255,.22),transparent 70%),linear-gradient(180deg,#f8f4ff 0%,#efe8ff 55%,#ffeaf6 100%)}
-body.light .glow{opacity:.4}
-body.light .nav{background:rgba(255,255,255,.72);border:1px solid rgba(112,73,215,.16);box-shadow:0 14px 45px rgba(80,50,180,.14)}
-body.light .logo{color:#17123f}
-body.light .nav-links a{color:#4b4380}
-body.light .nav-links a:hover{color:#17123f;background:rgba(112,73,215,.1)}
-body.light .mode{background:linear-gradient(135deg,#4141ca,#a43bd0);color:#fff}
-body.light .hero-title .shine{background:linear-gradient(105deg,#3736c9 5%,#7049d7 38%,#dc35bf 72%,#3736c9 98%);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 12px 28px rgba(112,73,215,.28))}
-body.light .hero-punchword{color:#17123f}
-body.light .profile-object{background:#fff;border:1px solid rgba(112,73,215,.18);box-shadow:0 25px 60px rgba(80,50,180,.22)}
-body.light .profile-name{color:#17123f}
-body.light .profile-handle{color:#7a70b8}
-body.light .profile-rule{background:#eee9fb}
-body.light .profile-tag{background:#f1ebff;color:#4b3fb0;font-weight:700}
-body.light .code-object{box-shadow:0 25px 60px rgba(80,50,180,.3)}
-body.light .section-label{color:#6a5fb0}
-body.light .about-box{color:#fff;box-shadow:0 45px 100px rgba(90,60,200,.38),inset 0 1px 0 rgba(255,255,255,.3)}
-body.light .about-window{box-shadow:0 40px 90px rgba(40,20,120,.4)}
-body.light .work-title{color:#17123f}
-body.light .work-stage{color:#fff;box-shadow:0 45px 100px rgba(90,60,200,.38)}
-body.light .internet-box{color:#fff;background:radial-gradient(430px 430px at 76% 53%,rgba(255,255,255,.14),transparent 72%),radial-gradient(420px 380px at 92% 95%,rgba(255,90,190,.55),transparent 70%),linear-gradient(135deg,#2f2bb8,#6b3dd6 55%,#b43bd0);border:1px solid rgba(255,255,255,.25);box-shadow:0 45px 100px rgba(90,60,200,.38)}
-body.light .internet-box:before{opacity:.5}
-body.light .find-header h2{color:#fff}
-body.light .find-sub{color:#e6e3ff}
-body.light .find-hint{color:#d3ceff}
-body.light .orbit-ring{border-color:rgba(255,255,255,.3)}
-body.light .orbit-ring.o2{border-color:rgba(255,255,255,.18)}
-body.light .guestbook-box{background:rgba(255,255,255,.85);border:1px solid rgba(112,73,215,.16);box-shadow:0 25px 60px rgba(80,50,180,.16)}
-body.light .guestbook-title{color:#17123f}
-body.light .guestbook-desc{color:#5b5290}
-body.light .guestbook-input{background:#f8f5ff;border-color:#ddd3f7;color:#17123f}
-body.light .guestbook-status{color:#17794a}
-body.light .guestbook-btn{background:linear-gradient(135deg,#4141ca,#a43bd0);color:#fff}
-body.light .mindset-symbol{border-color:rgba(112,73,215,.2);background:#fff;color:#7049d7}
-body.light .mindset h2{color:#17123f}
-body.light .mindset p{color:#6a5fb0}
-body.light .footer-box{color:#fff;box-shadow:0 45px 100px rgba(90,60,200,.35)}
-body.light .credits{color:#6a5fb0}
+    __import__(__name__).__file__ = main
 
-/* RESPONSIVE */
-@media(max-width:950px){
-  .hero{min-height:850px}
-  .profile-object,.code-object{display:none}
-  .about-box{padding:50px 30px;min-height:auto;border-radius:36px}
-  .about-window{position:relative;right:auto;bottom:auto;width:100%;margin-top:40px;transform:none}
-  .about-window:hover{transform:none}
-  .work-stage{padding:40px 24px;border-radius:36px}
-  .internet-box{padding:50px 30px;min-height:auto;border-radius:36px}
-  .find-hint{display:none}
-  .orbit{position:relative;right:auto;top:auto;transform:none;width:100%;height:auto;margin-top:35px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .orbit-ring{display:none}
-  .orbit-core{grid-column:span 2;position:relative;left:auto;top:auto;transform:none!important;margin:0 auto 10px;animation:none}
-  .orbit-track{display:contents;animation:none}
-  .orb{position:static;width:auto;height:auto;transform:none}
-  .orb-in{position:static;animation:none!important;transform:none!important}
-  .orb-card{width:100%}
-  .footer-box{padding:45px 30px;min-height:auto;border-radius:36px;gap:40px}
+    def ui_callback(pkg):
+        pass
+
+    await shell.source(main, callback=ui_callback)
+
+    platform.window.infobox.style.display = "none"
+    platform.window.config.gui_divider = 1
+    platform.window.window_resize()
+    print("default.tmpl: done")
+
+    shell.interactive()
+
+asyncio.run( custom_site() )
+
+# BEGIN BLOCK
+# =============================================================================
+# --></script><head><!--
+--><script type="application/javascript">
+// END BLOCK
+
+config = {
+    xtermjs : "1" ,
+    _sdl2 : "canvas",
+    user_canvas : 0,
+    user_canvas_managed : 0,
+    gui_divider : 2,
+    ume_block : 0,
+    can_close : 0,
+    archive : "field",
+    gui_debug : 2,
+    cdn : "https://pygame-web.github.io/cdn/0.9.3/",
+    autorun : 0,
+    PYBUILD : "3.12",
+    fb_ar   :  1.77,
+    fb_width : "1280",
+    fb_height : "720"
 }
-@media(max-width:580px){
-  .nav{top:10px;width:calc(100% - 20px);padding:6px 12px}
-  .logo{font-size:15px}
-  .nav-links a{padding:7px 9px;font-size:10px}
-  .mode{padding:7px 11px;font-size:10px}
-  .hero{padding:135px 18px 80px}
-  .hero-title{font-size:clamp(48px,15vw,76px);line-height:.95}
-  .hero-punchword{font-size:16px;letter-spacing:4px;margin-top:28px}
-  .section{padding:60px 14px}
-  .about-box,.internet-box,.footer-box{padding:35px 20px;border-radius:26px}
-  .about-title,.work-title,.find-header h2{font-size:32px}
-  .about-copy{font-size:14px}
-  .orbit{grid-template-columns:1fr}
-  .orbit-core{grid-column:span 1;width:105px;height:105px}
-  .work-stage{padding:30px 16px;border-radius:26px}
-  .work-grid{grid-template-columns:1fr}
-  .work-heading h3{font-size:28px;line-height:1.05}
-  .guestbook-box{padding:30px 20px;border-radius:24px}
-  .guestbook-form{flex-direction:column}
-  .guestbook-btn{width:100%}
+
+function show_infobox() {
+    infobox.style.display = "block";
+    const w = infobox.offsetWidth;
+    const h = infobox.offsetHeight;
+    infobox.style.left = ((window.innerWidth - w) / 2) + "px";
+    infobox.style.top = ((window.innerHeight - h) / 2) + "px";
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+</script>
+
+    <title>justmishchief</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="site/field/build/web/favicon.png" sizes="16x16">
+
+    <style>
+        #status { display: inline-block; vertical-align: top; margin-top: 20px; margin-left: 30px; font-weight: bold; color: rgb(120, 120, 120); }
+        #progress { height: 20px; width: 300px; }
+
+        #transfer { display: none; }
+
+        #infobox {
+            position: fixed;
+            background: transparent;
+            color: transparent;
+            border: none;
+            padding: 0;
+            z-index: 999999;
+            pointer-events: none;
+        }
+
+        div.emscripten { text-align: center; }
+        div.emscripten_border { border: 1px solid black; }
+
+        canvas.emscripten {
+            border: 0px none;
+            background-color: transparent;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            padding: 0;
+            margin: 0 auto;
+            position: absolute;
+            top: 0; bottom: 0; left: 0; right: 0;
+        }
+
+        html, body { margin: 0; padding: 0; height: 100%; background-color: #081238; overflow: hidden; font-family: arial; }
+
+        .bottomright { position: absolute; top: 40%; right: 0px; }
+        .trinfo { position: relative; right: 0px; border: 1px solid black; }
+        .framed { position: relative; top: 150px; right: 10px; border: 1px solid black; }
+
+        .field-tabs {
+            position: fixed;
+            top: calc(22px + env(safe-area-inset-top, 0px));
+            right: 28px;
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            z-index: 50;
+        }
+
+        .field-tab-btn {
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent;
+            border: none;
+            padding: 6px 0;
+            cursor: pointer;
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(10px, 1.05vw, 13px);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.88);
+            text-shadow: 0 2px 6px rgba(4, 10, 30, 0.95), 0 0 12px rgba(255, 255, 255, 0.15);
+            transition: transform 0.14s ease, color 0.14s ease, text-shadow 0.14s ease;
+        }
+        .field-tab-btn:hover { color: #fff; transform: translateY(-1px); text-shadow: 0 2px 8px rgba(4,10,30,0.95), 0 0 14px rgba(255,255,255,0.65); }
+        .field-tab-btn.active { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.95), 0 0 22px rgba(175,215,255,0.7), 0 2px 8px rgba(4,10,30,0.95); }
+
+        .field-text-layer {
+            position: fixed;
+            top: 17%;
+            left: 6%;
+            width: min(48vw, 580px);
+            max-height: 68vh;
+            overflow-y: auto;
+            z-index: 40;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .field-text-layer.show { opacity: 1; transform: translateY(0); }
+        .field-text-layer::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .field-text-heading {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(13px, 1.5vw, 20px);
+            line-height: 1.5;
+            letter-spacing: 0.06em;
+            color: #fff;
+            margin: 0 0 16px 0;
+            text-shadow: 0 2px 10px rgba(4,10,30,0.95), 0 0 16px rgba(255,255,255,0.28);
+        }
+
+        .field-text-body {
+            font-family: 'VT323', 'Press Start 2P', monospace;
+            font-size: clamp(20px, 2.1vw, 28px);
+            line-height: 1.38;
+            letter-spacing: 0.03em;
+            color: #fff;
+            margin: 0;
+            text-shadow: 0 2px 10px rgba(4,10,30,0.95), 0 0 14px rgba(255,255,255,0.2);
+        }
+        .field-text-body div { margin-bottom: 4px; }
+        .field-text-body a { color: #ffd678; text-decoration: underline; pointer-events: auto; }
+        .field-text-body .repo-link { color: #ffffff; text-decoration: none; margin-left: 6px; font-size: 0.85em; }
+        .field-text-body .repo-link:hover { text-decoration: underline; }
+
+        @media (max-width: 720px) {
+            .field-tabs { top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; left: 14px; justify-content: flex-end; flex-wrap: wrap; gap: 6px 14px; }
+            .field-tab-btn { font-size: 9px; }
+            .field-text-layer { top: 15%; left: 6%; width: 88vw; }
+            .field-text-body { font-size: 19px; line-height: 1.32; }
+        }
+    </style>
+
+    <script src="https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js"></script>
 </head>
+
 <body>
 
-<div class="grain"></div>
+    <nav class="field-tabs" aria-label="Portfolio sections">
+        <button class="field-tab-btn" type="button" data-tab="about">ABOUT</button>
+        <button class="field-tab-btn" type="button" data-tab="skills">SKILLS</button>
+        <button class="field-tab-btn" type="button" data-tab="project">PROJECT</button>
+        <button class="field-tab-btn" type="button" data-tab="contact">CONTACT</button>
+    </nav>
 
-<div class="page">
-  <div class="glow glow-a"></div>
-  <div class="glow glow-b"></div>
-  <div class="glow glow-c"></div>
+    <main id="fieldTextLayer" class="field-text-layer" aria-live="polite">
+        <h1 id="fieldTextHeading" class="field-text-heading"></h1>
+        <div id="fieldTextBody" class="field-text-body"></div>
+    </main>
 
-  <nav class="nav">
-    <a href="#top" class="logo">justmishchief</a>
-    <div class="nav-links">
-      <a href="#about">about</a>
-      <a href="#work">work</a>
-      <a href="#contact">contact</a>
-      <button class="mode" id="modeBtn">light</button>
+    <div id="transfer" align=center hidden>
+        <div class="emscripten" id="status">Downloading...</div>
+        <div class="emscripten"><progress value="0" max="100" id="progress"></progress></div>
     </div>
-  </nav>
 
-  <main id="top">
+    <canvas class="emscripten" id="canvas" width="1px" height="1px" oncontextmenu="event.preventDefault()" tabindex=1></canvas>
+    <canvas class="emscripten" id="canvas3d" width="1280px" height="720px" oncontextmenu="event.preventDefault()" tabindex=1 hidden></canvas>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-inner">
-        <h1 class="hero-title">
-          <span class="line">just</span>
-          <span class="line shine">mishchief</span>
-        </h1>
-        <div class="hero-punchword">UNFILTERED</div>
+    <div id="infobox"></div>
 
-        <div class="hero-object profile-object">
-          <div class="profile-top">
-            <div class="profile-avatar">M</div>
-            <div>
-              <div class="profile-name">Mishika</div>
-              <div class="profile-handle">@justmishchief</div>
+    <div id=html></div>
+
+    <div id=crt class=bottomright>
+        <div id="system" hidden>
+            <div class="button-container">
+                <button id="aiostop" disabled>AIO ⏏︎</button>
+                <button id="aiopaused_true" disabled>AIO ■</button>
+                <button id="aiopaused_false" disabled>AIO ▶</button>
+                <button id="pygame_mixer_music_pause" disabled>Music ■</button>
             </div>
-          </div>
-          <div class="profile-rule"></div>
-          <span class="profile-tag">curious</span>
-          <span class="profile-tag">chaotic</span>
-          <span class="profile-tag">lazy</span>
+            <div class="button-container">
+                <div id=load_min>min</div>
+                <div id=load_avg>avg</div>
+                <div id=load_max>max</div>
+                <button id="load_rst" disabled>RESET</button>
+            </div>
+            <div id="level">(battery level unknown)</div>
+            <div id="stateBattery">(charging state unknown)</div>
         </div>
 
-        <div class="hero-object code-object">
-          <div class="window-bar">
-            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-          </div>
-          <div class="code-body">
-            <div><span class="c-pink">const</span> brain = {</div>
-            <div>&nbsp;&nbsp;interests: <span class="c-white">"infinite"</span>,</div>
-            <div>&nbsp;&nbsp;action: <span class="c-blue">"tomorrow"</span>,</div>
-            <div>&nbsp;&nbsp;nap: <span class="c-white">true</span></div>
-            <div>};</div>
-          </div>
+        <div id=box class="emscripten_border" hidden=true>
+            <div id="info" class="trinfo"></div>
+            <iframe id="iframe" class="framed" name="iframe" width="470px" height="90%" allowtransparency="true" style="z-index: 10;" frameborder="1"
+                allowfullscreen="true" webkitallowfullscreen="true" msallowfullscreen="true" mozallowfullscreen="true"
+                sandbox="allow-same-origin allow-top-navigation allow-scripts allow-pointer-lock"
+                allow="autoplay; fullscreen *; geolocation; microphone; camera; midi; monetization; xr-spatial-tracking; gamepad; gyroscope; accelerometer; xr; cross-origin-isolated"
+                src="https://pygame-web.github.io/cdn/0.9.3/empty.html" scrolling="yes"></iframe>
         </div>
-      </div>
-    </section>
+    </div>
 
-    <!-- ABOUT -->
-    <section class="section reveal" id="about">
-      <div class="section-inner">
-        <div class="about-box">
-          <div class="about-content">
-            <div class="section-label">01 / profile</div>
-            <h2 class="about-title">WHO IS<br>MISHIKA?</h2>
-            <div class="about-copy">
-              <p>A girl with way too much on her plate, yet somehow she ends up putting everything on hold.</p>
-              <p>Countless active interests, zero patience, and a constant habit of overthinking every detail. The motivation arrives in intense midnight bursts right before vanishing completely into pure rest mode.</p>
-            </div>
-          </div>
-          <div class="about-window">
-            <div class="window-header">
-              <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-            </div>
-            <div class="about-window-body">
-              <div class="about-avatar">M</div>
-              <div class="about-name">Mishika</div>
-              <div class="about-handle">justmishchief</div>
-              <div class="about-mini-copy">interested in virtually everything, committed to staying asleep first.</div>
-              <div class="about-tags">
-                <span class="about-tag">active mind</span>
-                <span class="about-tag">procrastinator</span>
-                <span class="about-tag">overthinker</span>
-                <span class="about-tag">curious</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div id="dlg" hidden>
+        <input type="file" id="dlg_multifile" multiple accept="image/*">
+        <label for="dlg_multifile">Select files</label>
+    </div>
 
-    <!-- WORK -->
-    <section class="section work reveal" id="work">
-      <div class="section-inner">
-        <div class="work-intro">
-          <div class="section-label">02 / experiments</div>
-          <h2 class="work-title">THINGS<br>I MADE</h2>
-        </div>
+    <div id="pyconsole"><div id="terminal" tabIndex=1 align="left"></div></div>
 
-        <div class="work-stage">
-          <div class="work-heading">
-            <div class="section-label">recent builds</div>
-            <h3>SOME WORK<br>SOME DELETED<br>WHO CARES?</h3>
-          </div>
+    <script type="application/javascript">
+    globalThis.__canvas_resized = (self, ecw, ech) => {};
 
-          <div class="work-grid">
+    async function custom_onload(debug_hidden) {
+        pyconsole.hidden = debug_hidden;
+        system.hidden = debug_hidden;
+        transfer.hidden = debug_hidden;
+        info.hidden = debug_hidden;
+        box.hidden = debug_hidden;
+        show_infobox();
+    }
+    function custom_prerun() {}
+    function custom_postrun() {}
+    function debug() {
+        python.config.debug = true;
+        custom_onload(false);
+        Module.PyRun_SimpleString("shell.uptime()");
+        window_resize();
+    }
+    function info_inline(data) { document.getElementById("info").innerHTML = data; }
+    function info_online(url) {
+        fetch(url).then((r) => r.text()).then((html) => info_inline(html)).catch((e) => console.warn(e));
+    }
+    function frame_online(url) { window.frames["iframe"].location = url; }
 
-            <a class="proj" href="https://justmishchief.xyz/" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">justmishchief.xyz</div>
-                    <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">my little internet. this portfolio.</p>
-                <span class="proj-status">live</span>
-              </div>
-            </a>
+    // ====== EDIT YOUR PORTFOLIO TEXT HERE ======
+    const FIELD_SECTIONS = {
+        about: {
+            title: "ABOUT",
+            lines: [
+                "Mishika (justmishchief) · 17 · New Delhi",
+                "I make games and websites on my own.",
+                "Playable loops, small tools & pixel art."
+            ]
+        },
+        skills: {
+            title: "SKILLS",
+            lines: [
+                "HTML · CSS · JavaScript · React · Canvas API",
+                "Godot · GDScript · Python",
+                "Pixel Art"
+            ]
+        },
+        project: {
+            title: "PROJECT",
+            lines: [
+                {
+                    text: "perfect day - a small browser game built on a canvas game loop.",
+                    href: "https://justmishchief.github.io/perfect-day-game/",
+                    repoText: "[repo]",
+                    repoHref: "https://github.com/justmishchief/perfect-day-game"
+                },
+                {
+                    text: "mini arcade - a collection of small arcade games in the browser. still adding more.",
+                    href: "https://mini-arcade-one.vercel.app/",
+                    repoText: "[repo]",
+                    repoHref: "https://github.com/justmishchief/mini-arcade"
+                },
+                {
+                    text: "photobooth - a photobooth in the browser.",
+                    href: "https://justmishchief-photobooth.vercel.app/",
+                    repoText: "[repo]",
+                    repoHref: "https://github.com/justmishchief/justmishchief-photobooth"
+                },
+                {
+                    text: "1869AC - a friend's project. i built the site and contributed.",
+                    href: "https://thepillu.site/",
+                    repoText: "[repo]",
+                    repoHref: "https://github.com/1869AC/1869AC"
+                },
+                {
+                    text: "stack attack - a game where u have to stack pancakes",
+                    href: "https://justmishchief.itch.io/stack-attack",
+                    repoText: "[repo]",
+                    repoHref: "https://github.com/justmishchief/stack-attack"
+                }
+            ]
+        },
+        contact: {
+            title: "CONTACT",
+            lines: [
+                { text: "github", href: "https://github.com/justmishchief" },
+                { text: "instagram", href: "https://www.instagram.com/justmishchief" },
+                { text: "linkedin", href: "https://www.linkedin.com/in/mishika-73120b42a" }
+            ]
+        }
+    };
+    // ===========================================
 
-            <a class="proj" href="https://justmishchief.github.io/perfect-day-game/" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">perfect day</div>
-                    <div class="tech-stack"><span class="tech-tag">Canvas API</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Game Loop</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">a small browser game built on a canvas game loop.</p>
-                <span class="proj-status">live</span>
-              </div>
-            </a>
+    const fieldTabBtns = Array.from(document.querySelectorAll(".field-tab-btn"));
+    const fieldTextLayer = document.getElementById("fieldTextLayer");
+    const fieldTextHeading = document.getElementById("fieldTextHeading");
+    const fieldTextBody = document.getElementById("fieldTextBody");
+    let activeFieldTab = null;
 
-            <a class="proj" href="https://justmishchief.github.io/mini-arcade/" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">mini arcade</div>
-                    <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">a collection of small arcade games in the browser. still adding more.</p>
-                <span class="proj-status">live · still building</span>
-              </div>
-            </a>
+    function toggleFieldTab(key) {
+        if (!key || activeFieldTab === key) {
+            activeFieldTab = null;
+            fieldTabBtns.forEach((b) => b.classList.remove("active"));
+            fieldTextLayer.classList.remove("show");
+            fieldTextLayer.style.pointerEvents = "none";
+            return;
+        }
+        const sec = FIELD_SECTIONS[key];
+        if (!sec) return;
+        activeFieldTab = key;
+        fieldTabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === key));
+        fieldTextHeading.textContent = sec.title;
+        fieldTextBody.textContent = "";
+        sec.lines.forEach((ln) => {
+            const row = document.createElement("div");
+            if (typeof ln === "string") {
+                row.textContent = ln;
+            } else {
+                const a = document.createElement("a");
+                a.textContent = ln.text;
+                a.href = ln.href;
+                a.target = "_blank";
+                a.rel = "noopener";
+                row.appendChild(a);
+                if (ln.repoHref) {
+                    const repo = document.createElement("a");
+                    repo.className = "repo-link";
+                    repo.textContent = ln.repoText || "[repo]";
+                    repo.href = ln.repoHref;
+                    repo.target = "_blank";
+                    repo.rel = "noopener";
+                    row.appendChild(repo);
+                }
+            }
+            fieldTextBody.appendChild(row);
+        });
+        fieldTextLayer.classList.remove("show");
+        requestAnimationFrame(() => fieldTextLayer.classList.add("show"));
+    }
 
-            <a class="proj" href="https://github.com/justmishchief/diner-duo" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">diner duo</div>
-                    <div class="tech-stack"><span class="tech-tag">Godot</span><span class="tech-tag">GDScript</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">a co-op diner game made for Hack Club Third Space.</p>
-                <span class="proj-status wip">work in progress</span>
-              </div>
-            </a>
-
-            <a class="proj" href="https://github.com/justmishchief/petal" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">petal</div>
-                    <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">React</span><span class="tech-tag">JavaScript</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">still taking shape.</p>
-                <span class="proj-status wip">work in progress</span>
-              </div>
-            </a>
-
-            <a class="proj" href="https://github.com/justmishchief/photobooth" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">photobooth</div>
-                    <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">a photobooth in the browser.</p>
-                <span class="proj-status wip">work in progress</span>
-              </div>
-            </a>
-
-            <a class="proj" href="https://github.com/1869AC/1869AC" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">1869AC</div>
-                    <div class="tech-stack"><span class="tech-tag">React</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">a friend's project. i built the site and contributed.</p>
-                <span class="proj-status wip">work in progress</span>
-              </div>
-            </a>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section internet reveal" id="contact">
-      <div class="section-inner">
-        <div class="internet-box">
-          <div class="find-header">
-            <div class="section-label">03 / network</div>
-            <h2>FIND ME<br>IN THE WILD</h2>
-            <p class="find-sub">Available whenever procrastination allows.</p>
-            <p class="find-hint">hover to pause the orbit ↻</p>
-          </div>
-
-          <div class="orbit">
-            <div class="orbit-ring o1"></div>
-            <div class="orbit-ring o2"></div>
-            <div class="orbit-core">
-              <div class="core-symbol">★</div>
-              <div class="core-name">MISHIKA</div>
-              <div class="core-small">@justmishchief</div>
-            </div>
-            <div class="orbit-track">
-              <div class="orb" style="--a:-135deg"><div class="orb-in"><a class="orb-card" href="https://github.com/justmishchief" target="_blank" rel="noopener"><span class="orb-icon">⌘</span><span><span class="orb-name">GitHub ↗</span><span class="orb-sub">code &amp; chaos</span></span></a></div></div>
-              <div class="orb" style="--a:-45deg"><div class="orb-in"><a class="orb-card" href="https://hackclub.enterprise.slack.com/team/U0BBNTHLJMR" target="_blank" rel="noopener"><span class="orb-icon">✣</span><span><span class="orb-name">Slack ↗</span><span class="orb-sub">hack club</span></span></a></div></div>
-              <div class="orb" style="--a:45deg"><div class="orb-in"><a class="orb-card" href="https://discord.com/users/1509588661098909778" target="_blank" rel="noopener"><span class="orb-icon">◉</span><span><span class="orb-name">Discord ↗</span><span class="orb-sub">say hi</span></span></a></div></div>
-              <div class="orb" style="--a:135deg"><div class="orb-in"><a class="orb-card" href="https://www.linkedin.com/in/mishika-73120b42a" target="_blank" rel="noopener"><span class="orb-icon">in</span><span><span class="orb-name">LinkedIn ↗</span><span class="orb-sub">the serious one</span></span></a></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GUESTBOOK -->
-    <section class="guestbook-section reveal">
-      <div class="guestbook-box">
-        <div class="guestbook-title">LEAVE YOUR MARK</div>
-        <p class="guestbook-desc">Visiting? Drop your name or a quick note. Only I can see this log.</p>
-        <form class="guestbook-form" id="guestbookForm">
-          <input type="text" name="visitor_name" class="guestbook-input" placeholder="your name or a random thought" required autocomplete="off">
-          <button type="submit" class="guestbook-btn">drop it ↘</button>
-        </form>
-        <div class="guestbook-status" id="guestbookStatus">seen. thanks for stopping by ★</div>
-      </div>
-    </section>
-
-    <!-- MINDSET -->
-    <section class="mindset reveal">
-      <div class="mindset-inner">
-        <div class="mindset-symbol">★</div>
-        <h2>I AM NOT MUCH<br>BUT I AM ALL I HAVE</h2>
-        <p>mindset</p>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer reveal">
-      <div class="footer-box">
-        <h2>SEE YOU<br>AROUND</h2>
-        <div class="footer-bottom">That is all for now.<br>Feel free to reach out anytime.</div>
-      </div>
-      <div class="credits">MADE WITH LOVE BY MISHIKA</div>
-    </footer>
-  </main>
-</div>
-
-<script>
-const modeBtn=document.getElementById("modeBtn");
-modeBtn.addEventListener("click",()=>{
-  document.body.classList.toggle("light");
-  modeBtn.textContent=document.body.classList.contains("light")?"dark":"light";
-});
-
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")});
-},{threshold:.1});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-
-const profile=document.querySelector(".profile-object");
-const code=document.querySelector(".code-object");
-window.addEventListener("mousemove",event=>{
-  if(window.innerWidth<950||!profile||!code)return;
-  const x=(event.clientX/window.innerWidth)-.5;
-  const y=(event.clientY/window.innerHeight)-.5;
-  profile.style.marginLeft=`${x*10}px`;
-  profile.style.marginTop=`${y*8}px`;
-  code.style.marginRight=`${x*10}px`;
-  code.style.marginTop=`${y*8}px`;
-});
-
-const guestbookForm=document.getElementById("guestbookForm");
-const guestbookStatus=document.getElementById("guestbookStatus");
-guestbookForm.addEventListener("submit",async e=>{
-  e.preventDefault();
-  const input=guestbookForm.querySelector("input");
-  const note=input.value.trim();
-  if(!note)return;
-  try{
-    await fetch("https://api.web3forms.com/submit",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        access_key:"e1cd2983-debc-43ef-ab96-e36d4d94748a",
-        message:`Visitor Note: ${note}`,
-        from_name:"justmishchief visitor"
-      })
+    fieldTabBtns.forEach((b) => b.addEventListener("click", () => toggleFieldTab(b.dataset.tab)));
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && activeFieldTab) toggleFieldTab(activeFieldTab);
     });
-  }catch(err){}
-  input.value="";
-  guestbookStatus.style.display="block";
-  setTimeout(()=>{guestbookStatus.style.display="none"},4000);
-});
+    </script>
 
-document.querySelectorAll('a[href^="#"]').forEach(link=>{
-  link.addEventListener("click",event=>{
-    const target=document.querySelector(link.getAttribute("href"));
-    if(target){event.preventDefault();target.scrollIntoView({behavior:"smooth",block:"start"})}
-  });
-});
-</script>
 </body>
 </html>
