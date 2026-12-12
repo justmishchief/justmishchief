@@ -1,573 +1,198 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>justmishchief</title>
+<!-- blank icon: removes the default page image from the tab -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
+<meta name="description" content="Personal corner of the internet: games, projects and experiments by Mishika (justmishchief).">
+<meta name="theme-color" content="#2b1e34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-a,button{outline:none}
-a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
-html{scroll-behavior:smooth}
-body{overflow-x:hidden;background:#10104a;color:#fff;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;transition:background .4s ease,color .4s ease}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
+:root{--w:url(boat-laptop.webp);--bar:58px;--ink:#fbf1ee;--mut:#c9b6c9;--lav:#a9c1ff;--card:rgba(43,30,52,.94);--line:rgba(169,193,255,.24);--sh:rgba(20,10,28,.5);--veil:rgba(36,18,48,.48);color-scheme:dark}
+:root[data-theme=light]{--ink:#0c1a33;--mut:#4a5f82;--lav:#2d6bd6;--card:rgba(243,249,255,.94);--line:rgba(20,60,130,.18);--sh:rgba(20,60,140,.25);--veil:transparent;color-scheme:light}
+@media(min-width:701px) and (max-width:1100px){:root{--w:url(sea-tablet.webp)}}
+@media(max-width:700px){:root{--w:url(sea-phone.webp)}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+html{-webkit-tap-highlight-color:transparent}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{background:#2b1e34 var(--wall,var(--w)) center/cover fixed;color:var(--ink);font:16px/1.65 "Courier Prime","Courier New",monospace;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:var(--veil);pointer-events:none}
+h1,h2{font-family:"Courier Prime","Courier New",monospace;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.hw{font:italic 400 1.05rem/1.35 "Courier Prime","Courier New",monospace;color:var(--lav)}
+.u{text-decoration:underline wavy var(--lav);text-underline-offset:5px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
 
-/* PAGE */
-.page{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(700px 550px at 5% 0%,rgba(91,88,230,.32),transparent 70%),radial-gradient(650px 500px at 100% 22%,rgba(218,52,194,.14),transparent 68%),linear-gradient(180deg,#11104b 0%,#171658 48%,#241465 100%);transition:background .4s ease}
-.glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(110px);opacity:.22}
-.glow-a{width:440px;height:440px;left:-230px;top:22%;background:#5754e8}
-.glow-b{width:480px;height:480px;right:-260px;top:48%;background:#d72bc0}
-.glow-c{width:450px;height:450px;left:30%;top:82%;background:#4d42ce}
-.grain{position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")}
+/* taskbar */
+#mbar{position:fixed;top:0;left:0;right:0;z-index:9999;height:var(--bar);display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:16px;padding:0 18px;padding-top:env(safe-area-inset-top);box-sizing:content-box;background:var(--card);border-bottom:2px solid var(--lav);backdrop-filter:blur(8px)}
+.os{grid-column:1;grid-row:1;font-weight:700;font-size:1.3rem;line-height:1;color:var(--lav);white-space:nowrap}
+.r{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:14px}
+.q{grid-column:2;grid-row:1;min-width:0;text-align:center;font-weight:700;letter-spacing:.02em;font-size:1.05rem;line-height:1.3;color:var(--ink)}
+#ck{font-size:1.05rem;color:var(--mut);white-space:nowrap}
+#th{all:unset;box-sizing:border-box;flex:none;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--lav);border-radius:50%}
+#th::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid var(--lav);background:linear-gradient(90deg,var(--lav) 50%,transparent 50%)}
 
-/* NAV */
-.nav{position:fixed;z-index:100;top:18px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 28px));height:64px;padding:7px 9px 7px 21px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(17,16,70,.75);backdrop-filter:blur(24px);box-shadow:0 18px 70px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08);transition:all .3s ease}
-.logo{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.5px}
-.nav-links{display:flex;align-items:center;gap:6px}
-.nav-links a,.mode{padding:10px 16px;border:0;border-radius:13px;background:transparent;color:#c9c8e3;font-size:12px;font-weight:800;cursor:pointer;transition:all .25s ease}
-.nav-links a:hover{color:#fff;background:rgba(255,255,255,.09)}
-.mode{background:#fff;color:#151241;font-weight:900}
-.mode:hover{transform:translateY(-1px)}
+#desk{position:fixed;inset:0}
+.wm{position:absolute;right:3vw;bottom:4vh;text-align:right;pointer-events:none;background:var(--card);border:2px solid var(--lav);border-radius:16px;padding:10px 20px 12px;max-width:min(430px,90vw)}
+.wm h1{font-size:clamp(2.4rem,5vw,4.2rem)}
+.home{position:absolute;top:calc(var(--bar) + 26px + env(safe-area-inset-top));left:24px;display:flex;flex-direction:column;gap:22px}
+.ic{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:1rem;color:var(--ink)}
+.l{font-weight:700;background:var(--card);border-radius:999px;padding:2px 12px}
+.ic:focus-visible{outline:2px solid var(--lav);outline-offset:4px;border-radius:12px}
+.t{display:flex;align-items:center;justify-content:center;width:80px;aspect-ratio:1;font:2.3rem/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;border:2px solid var(--lav);border-radius:48% 52% 51% 49%/52% 48% 52% 48%;background:var(--card)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* HERO */
-.hero{min-height:100vh;padding:155px 24px 100px;display:flex;align-items:center;justify-content:center;position:relative}
-.hero-inner{width:min(1250px,100%);position:relative;text-align:center}
-.hero-title{position:relative;z-index:3;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(65px,12.8vw,150px);line-height:.92;letter-spacing:-.035em;font-weight:800;text-transform:lowercase}
-.hero-title .line{display:block}
-.hero-title .shine{display:inline-block;background:linear-gradient(105deg,#fff 10%,#e2dfff 35%,#b4abff 58%,#ff6ee8 82%,#fff 98%);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleShine 8s ease-in-out infinite;text-shadow:0 10px 40px rgba(180,171,255,.25)}
-@keyframes titleShine{0%,100%{background-position:0% center}50%{background-position:100% center}}
-.hero-punchword{margin:40px auto 0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(16px,2.8vw,28px);font-weight:800;letter-spacing:6px;color:#fff;text-transform:uppercase}
-.hero-object{position:absolute;z-index:2;border:1px solid rgba(255,255,255,.15);background:rgba(22,21,78,.75);backdrop-filter:blur(18px);box-shadow:0 25px 70px rgba(0,0,0,.25);pointer-events:none}
-.profile-object{width:210px;left:3%;top:22%;padding:18px;border-radius:24px;text-align:left;transform:rotate(-7deg);animation:profileFloat 6s ease-in-out infinite}
-@keyframes profileFloat{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-12px)}}
-.profile-top{display:flex;align-items:center;gap:11px}
-.profile-avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#6966ee,#d936bc);font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:800}
-.profile-name{font-size:14px;font-weight:800}
-.profile-handle{margin-top:3px;color:#9c9bc1;font-size:10px}
-.profile-rule{height:1px;margin:14px 0;background:rgba(255,255,255,.1)}
-.profile-tag{display:inline-block;margin:2px 2px 2px 0;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.08);color:#d2d0eb;font-size:9px;font-weight:600;text-transform:lowercase}
-.code-object{width:245px;right:4%;top:23%;overflow:hidden;border-radius:21px;transform:rotate(6deg);animation:codeFloat 7s ease-in-out infinite}
-@keyframes codeFloat{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(4deg) translateY(-14px)}}
-.window-bar{height:30px;display:flex;align-items:center;gap:5px;padding:0 12px;background:#1e1e26}
-.window-dot{width:6px;height:6px;border-radius:50%;background:#686675}
-.code-body{padding:16px;background:#121217;text-align:left;font:10px/1.8 monospace;color:#9a99b4}
-.c-pink{color:#ec57cc}.c-blue{color:#7d7bff}.c-white{color:#f0eff8}
+/* windows */
+.win{position:absolute;width:min(520px,46vw);max-height:calc(100% - 120px);display:flex;flex-direction:column;background:var(--card);border:2px solid var(--lav);border-radius:16px;box-shadow:6px 6px 0 var(--sh);animation:pop .22s ease-out}
+.win[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
+.bar{display:grid;grid-template-columns:30px 1fr 30px;align-items:center;padding:8px 12px;border-bottom:2px solid var(--lav);cursor:grab;touch-action:none;user-select:none}
+.bar b{text-align:center;font-size:1.15rem;color:var(--lav)}
+.x{all:unset;box-sizing:border-box;position:relative;cursor:pointer;width:30px;height:30px;border:2px solid var(--lav);border-radius:50%}
+.x::before,.x::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2px;background:var(--lav);transform:translate(-50%,-50%) rotate(45deg)}
+.x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.x:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+.body{position:relative;padding:22px 24px 26px;overflow:auto}
+.body h2{font-size:clamp(1.6rem,5.5vw,2.2rem);margin-bottom:10px}
+.body p+p{margin-top:.8em}
+.list{list-style:none;padding:0;display:grid;gap:10px;margin-top:14px}
+.list li{padding:10px 14px;border:2px dashed var(--line);border-radius:12px}
+.list small{display:block;color:var(--mut)}
+.list a{color:var(--lav);margin-left:8px}
+.lk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}.lk a{margin:0}
 
-
-/* SECTIONS */
-.section{position:relative;padding:90px 22px}
-.section-inner{width:min(1240px,100%);margin:auto}
-.section-label{margin-bottom:20px;color:#aaa9ca;font-family:'Bricolage Grotesque',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-
-/* ABOUT */
-.about-box{min-height:700px;position:relative;overflow:hidden;padding:76px;border-radius:54px;background:radial-gradient(500px 450px at 88% 15%,rgba(232,57,196,.55),transparent 70%),radial-gradient(500px 500px at 7% 100%,rgba(74,77,223,.65),transparent 72%),linear-gradient(135deg,#4141ca,#5941d0 55%,#713dca);box-shadow:0 45px 110px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2)}
-.about-box:before{content:"";position:absolute;inset:16px;border:1px solid rgba(255,255,255,.16);border-radius:40px;pointer-events:none}
-.about-content{position:relative;z-index:2;max-width:620px}
-.about-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(46px,6.8vw,92px);line-height:.88;letter-spacing:-.035em;font-weight:800}
-.about-copy{max-width:540px;margin-top:30px;color:#f2f1ff;font-size:16px;line-height:1.75}
-.about-copy p+p{margin-top:16px}
-.about-window{position:absolute;right:6%;bottom:8%;width:380px;overflow:hidden;border-radius:28px;background:#15151c;box-shadow:0 40px 90px rgba(13,10,60,.45);transform:rotate(-4deg);transition:transform .4s ease}
-.about-window:hover{transform:rotate(-2deg) translateY(-8px)}
-.window-header{height:42px;display:flex;align-items:center;gap:6px;padding:0 15px;border-bottom:1px solid #282833}
-.about-window-body{padding:24px}
-.about-avatar{width:65px;height:65px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#6462ed,#df38bf);font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800}
-.about-name{margin-top:14px;font-size:20px;font-weight:800}
-.about-handle{margin-top:3px;color:#878696;font-size:11px}
-.about-mini-copy{max-width:290px;margin-top:17px;color:#b7b6c5;font-size:13px;line-height:1.65}
-.about-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.about-tag{padding:7px 10px;border-radius:9px;background:#23232c;color:#cfcedd;font-size:10px;font-weight:600}
-
-/* WORK */
-.work{padding-top:120px}
-.work-intro{margin-bottom:48px}
-.work-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(46px,6.8vw,94px);line-height:.9;letter-spacing:-.035em;font-weight:800}
-.work-stage{position:relative;overflow:hidden;padding:64px;border-radius:54px;background:radial-gradient(500px 400px at 72% 10%,rgba(225,49,193,.45),transparent 68%),radial-gradient(550px 500px at 10% 95%,rgba(70,71,220,.6),transparent 72%),linear-gradient(135deg,#2727a0,#3737c9 48%,#6b3dca);box-shadow:0 45px 110px rgba(0,0,0,.25)}
-.work-heading{margin-bottom:44px}
-.work-heading h3{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(38px,5.2vw,72px);line-height:.9;letter-spacing:-.035em;font-weight:800}
-.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
-.proj{display:block;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:#14141a;box-shadow:0 25px 60px rgba(9,8,48,.4);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.proj:hover{transform:translateY(-8px);box-shadow:0 35px 80px rgba(8,7,44,.55)}
-.proj-body{padding:24px}
-.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.proj-name{font-size:17px;font-weight:800}
-.proj-desc{margin-top:16px;color:#b7b6c5;font-size:13px;line-height:1.6}
-.proj-status{display:inline-block;margin-top:16px;padding:5px 11px;border-radius:999px;background:rgba(121,233,167,.14);color:#79e9a7;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
-.proj-status.wip{background:rgba(255,196,87,.14);color:#ffc457}
-.tech-stack{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.tech-tag{padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.08);color:#c4c2e6;font-size:10px;font-weight:700;letter-spacing:.3px}
-.project-arrow{width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:#252530;color:#fff}
-
-/* CONTACT */
-.internet{padding-top:120px}
-.internet-box{min-height:730px;position:relative;overflow:hidden;padding:72px;border-radius:54px;background:radial-gradient(430px 430px at 76% 53%,rgba(82,79,221,.26),transparent 72%),radial-gradient(400px 350px at 91% 92%,rgba(213,47,191,.27),transparent 70%),#19184e;border:1px solid rgba(255,255,255,.1);box-shadow:0 45px 110px rgba(0,0,0,.2)}
-.internet-box:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;opacity:.35}
-.find-header{position:relative;z-index:6;max-width:540px}
-.find-header h2{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(46px,6.5vw,88px);line-height:.88;letter-spacing:-.035em;font-weight:800}
-.find-sub{margin-top:20px;color:#b1b0cf;font-size:14px;line-height:1.6}
-.find-hint{margin-top:14px;color:#8d8cb3;font-size:11px;letter-spacing:1px}
-.orbit{position:absolute;z-index:3;top:50%;right:5%;width:520px;height:520px;transform:translateY(-48%)}
-.orbit-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(128,125,238,.3);pointer-events:none}
-.orbit-ring.o1{width:260px;height:260px}
-.orbit-ring.o2{width:380px;height:380px;border-style:solid;border-color:rgba(219,71,199,.16)}
-.orbit-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:125px;height:125px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;border-radius:36px;background:radial-gradient(circle at 35% 25%,#7976f1,#4b46c6 58%,#30277e);border:1px solid rgba(255,255,255,.25);box-shadow:0 0 80px rgba(91,86,226,.45),0 25px 65px rgba(0,0,0,.3);animation:coreBreath 5s ease-in-out infinite}
-@keyframes coreBreath{0%,100%{transform:translate(-50%,-50%) rotate(-2deg)}50%{transform:translate(-50%,-53%) rotate(2deg)}}
-.core-symbol{font-size:18px;margin-bottom:6px}
-.core-name{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:800;letter-spacing:1px}
-.core-small{margin-top:3px;color:#d2d0f3;font-size:9px}
-.orbit-track{position:absolute;inset:0;animation:orbSpin 70s linear infinite}
-.orb{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateX(190px)}
-.orb-in{position:absolute;left:0;top:0;animation:orbUnspin 70s linear infinite}
-@keyframes orbSpin{to{transform:rotate(360deg)}}
-@keyframes orbUnspin{from{transform:translate(-50%,-50%) rotate(calc(var(--a) * -1))}to{transform:translate(-50%,-50%) rotate(calc(var(--a) * -1 - 360deg))}}
-.orbit:hover .orbit-track,.orbit:hover .orb-in{animation-play-state:paused}
-.orb-card{display:flex;align-items:center;gap:11px;width:160px;padding:12px 14px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04));backdrop-filter:blur(17px);box-shadow:0 20px 50px rgba(0,0,0,.22);transition:transform .3s ease,background .3s ease,border-color .3s ease}
-.orb-card:hover{transform:translateY(-6px) scale(1.06);background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
-.orb-icon{width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.12);color:#e7e6f5;font-size:13px;font-weight:800}
-.orb-name{display:block;color:#fff;font-size:12px;font-weight:800}
-.orb-sub{display:block;margin-top:2px;color:#b1b0cf;font-size:10px;font-weight:600}
-
-/* GUESTBOOK */
-.guestbook-section{padding:60px 22px 40px}
-.guestbook-box{max-width:680px;margin:0 auto;padding:42px 36px;border-radius:36px;background:rgba(22,21,78,.75);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(20px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.guestbook-title{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800}
-.guestbook-desc{margin-top:10px;color:#c4c2e6;font-size:13px;line-height:1.6}
-.guestbook-form{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
-.guestbook-input{flex:1;min-width:220px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(12,12,40,.6);color:#fff;font-size:13px;outline:none;transition:border-color .3s ease}
-.guestbook-input:focus{border-color:#7049d7}
-.guestbook-btn{padding:14px 24px;border-radius:14px;border:0;background:#fff;color:#151241;font-size:12px;font-weight:800;cursor:pointer;transition:all .3s ease}
-.guestbook-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,255,255,.2)}
-.guestbook-status{margin-top:14px;font-size:12px;color:#79e9a7;display:none}
-
-/* MINDSET & FOOTER */
-.mindset{padding:160px 24px 100px}
-.mindset-inner{width:min(1100px,100%);margin:auto;text-align:center}
-.mindset-symbol{width:54px;height:54px;margin:0 auto 26px;display:grid;place-items:center;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:16px}
-.mindset h2{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(38px,6.8vw,90px);line-height:.92;letter-spacing:-.035em;font-weight:800}
-.mindset p{margin-top:24px;color:#9594be;font-family:'Bricolage Grotesque',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
-.footer{padding:40px 22px 25px}
-.footer-box{min-height:480px;position:relative;overflow:hidden;padding:65px;display:flex;flex-direction:column;justify-content:space-between;border-radius:54px 54px 28px 28px;background:radial-gradient(500px 400px at 84% 12%,rgba(235,62,201,.7),transparent 68%),linear-gradient(135deg,#4140ce,#703dce);box-shadow:0 45px 110px rgba(0,0,0,.22)}
-.footer h2{font-family:'Bricolage Grotesque',sans-serif;position:relative;z-index:2;font-size:clamp(55px,9.5vw,130px);line-height:.84;letter-spacing:-.04em;font-weight:800}
-.footer-bottom{position:relative;z-index:2;color:#e3e2fa;font-size:14px;line-height:1.6}
-.credits{padding:22px 0 5px;text-align:center;color:#908fad;font-family:'Bricolage Grotesque',sans-serif;font-size:11px;letter-spacing:1.5px;font-weight:700}
-
-.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.reveal.visible{opacity:1;transform:translateY(0)}
-
-/* LIGHT MODE (bright page + same vivid colour blocks as dark) */
-body.light{background:#f6f2ff;color:#17123f}
-body.light .page{background:radial-gradient(800px 600px at 0% 0%,rgba(112,73,215,.28),transparent 70%),radial-gradient(700px 550px at 100% 18%,rgba(255,90,190,.26),transparent 68%),radial-gradient(700px 600px at 30% 100%,rgba(80,100,255,.22),transparent 70%),linear-gradient(180deg,#f8f4ff 0%,#efe8ff 55%,#ffeaf6 100%)}
-body.light .glow{opacity:.4}
-body.light .nav{background:rgba(255,255,255,.72);border:1px solid rgba(112,73,215,.16);box-shadow:0 14px 45px rgba(80,50,180,.14)}
-body.light .logo{color:#17123f}
-body.light .nav-links a{color:#4b4380}
-body.light .nav-links a:hover{color:#17123f;background:rgba(112,73,215,.1)}
-body.light .mode{background:linear-gradient(135deg,#4141ca,#a43bd0);color:#fff}
-body.light .hero-title .shine{background:linear-gradient(105deg,#3736c9 5%,#7049d7 38%,#dc35bf 72%,#3736c9 98%);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 12px 28px rgba(112,73,215,.28))}
-body.light .hero-punchword{color:#17123f}
-body.light .profile-object{background:#fff;border:1px solid rgba(112,73,215,.18);box-shadow:0 25px 60px rgba(80,50,180,.22)}
-body.light .profile-name{color:#17123f}
-body.light .profile-handle{color:#7a70b8}
-body.light .profile-rule{background:#eee9fb}
-body.light .profile-tag{background:#f1ebff;color:#4b3fb0;font-weight:700}
-body.light .code-object{box-shadow:0 25px 60px rgba(80,50,180,.3)}
-body.light .section-label{color:#6a5fb0}
-body.light .about-box{color:#fff;box-shadow:0 45px 100px rgba(90,60,200,.38),inset 0 1px 0 rgba(255,255,255,.3)}
-body.light .about-window{box-shadow:0 40px 90px rgba(40,20,120,.4)}
-body.light .work-title{color:#17123f}
-body.light .work-stage{color:#fff;box-shadow:0 45px 100px rgba(90,60,200,.38)}
-body.light .internet-box{color:#fff;background:radial-gradient(430px 430px at 76% 53%,rgba(255,255,255,.14),transparent 72%),radial-gradient(420px 380px at 92% 95%,rgba(255,90,190,.55),transparent 70%),linear-gradient(135deg,#2f2bb8,#6b3dd6 55%,#b43bd0);border:1px solid rgba(255,255,255,.25);box-shadow:0 45px 100px rgba(90,60,200,.38)}
-body.light .internet-box:before{opacity:.5}
-body.light .find-header h2{color:#fff}
-body.light .find-sub{color:#e6e3ff}
-body.light .find-hint{color:#d3ceff}
-body.light .orbit-ring{border-color:rgba(255,255,255,.3)}
-body.light .orbit-ring.o2{border-color:rgba(255,255,255,.18)}
-body.light .guestbook-box{background:rgba(255,255,255,.85);border:1px solid rgba(112,73,215,.16);box-shadow:0 25px 60px rgba(80,50,180,.16)}
-body.light .guestbook-title{color:#17123f}
-body.light .guestbook-desc{color:#5b5290}
-body.light .guestbook-input{background:#f8f5ff;border-color:#ddd3f7;color:#17123f}
-body.light .guestbook-status{color:#17794a}
-body.light .guestbook-btn{background:linear-gradient(135deg,#4141ca,#a43bd0);color:#fff}
-body.light .mindset-symbol{border-color:rgba(112,73,215,.2);background:#fff;color:#7049d7}
-body.light .mindset h2{color:#17123f}
-body.light .mindset p{color:#6a5fb0}
-body.light .footer-box{color:#fff;box-shadow:0 45px 100px rgba(90,60,200,.35)}
-body.light .credits{color:#6a5fb0}
-
-/* RESPONSIVE */
-@media(max-width:950px){
-  .hero{min-height:850px}
-  .profile-object,.code-object{display:none}
-  .about-box{padding:50px 30px;min-height:auto;border-radius:36px}
-  .about-window{position:relative;right:auto;bottom:auto;width:100%;margin-top:40px;transform:none}
-  .about-window:hover{transform:none}
-  .work-stage{padding:40px 24px;border-radius:36px}
-  .internet-box{padding:50px 30px;min-height:auto;border-radius:36px}
-  .find-hint{display:none}
-  .orbit{position:relative;right:auto;top:auto;transform:none;width:100%;height:auto;margin-top:35px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .orbit-ring{display:none}
-  .orbit-core{grid-column:span 2;position:relative;left:auto;top:auto;transform:none!important;margin:0 auto 10px;animation:none}
-  .orbit-track{display:contents;animation:none}
-  .orb{position:static;width:auto;height:auto;transform:none}
-  .orb-in{position:static;animation:none!important;transform:none!important}
-  .orb-card{width:100%}
-  .footer-box{padding:45px 30px;min-height:auto;border-radius:36px;gap:40px}
+/* phone + tablet: app icons, centered */
+@media(max-width:1100px){
+#ck{display:none}
+.home{position:static;flex:none;display:grid;grid-template-columns:repeat(3,clamp(84px,26vw,180px));justify-content:center;justify-items:center;gap:clamp(16px,5vw,48px);margin:auto}
+.ic{font-size:clamp(1rem,2.4vw,1.25rem);gap:10px}
+.t{width:clamp(76px,19vw,120px);font-size:clamp(2.2rem,8vw,3.4rem)}
+#desk{top:calc(var(--bar) + 2px + env(safe-area-inset-top));overflow:auto;padding:20px 16px;display:flex;flex-direction:column;align-items:center}
+.wm{position:static;flex:none;margin-top:auto;text-align:center;pointer-events:auto;max-width:100%}
+.wm h1{font-size:clamp(2.1rem,8vw,4.2rem)}
+.win{position:fixed;inset:calc(var(--bar) + 2px + env(safe-area-inset-top)) 0 0 0;width:auto;max-height:none;border:0;border-radius:0;box-shadow:none}
+.bar{cursor:default;touch-action:auto;padding:10px 14px}
+.body>*{max-width:640px;margin-inline:auto}
 }
-@media(max-width:580px){
-  .nav{top:10px;width:calc(100% - 20px);padding:6px 12px}
-  .logo{font-size:15px}
-  .nav-links a{padding:7px 9px;font-size:10px}
-  .mode{padding:7px 11px;font-size:10px}
-  .hero{padding:135px 18px 80px}
-  .hero-title{font-size:clamp(48px,15vw,76px);line-height:.95}
-  .hero-punchword{font-size:16px;letter-spacing:4px;margin-top:28px}
-  .section{padding:60px 14px}
-  .about-box,.internet-box,.footer-box{padding:35px 20px;border-radius:26px}
-  .about-title,.work-title,.find-header h2{font-size:32px}
-  .about-copy{font-size:14px}
-  .orbit{grid-template-columns:1fr}
-  .orbit-core{grid-column:span 1;width:105px;height:105px}
-  .work-stage{padding:30px 16px;border-radius:26px}
-  .work-grid{grid-template-columns:1fr}
-  .work-heading h3{font-size:28px;line-height:1.05}
-  .guestbook-box{padding:30px 20px;border-radius:24px}
-  .guestbook-form{flex-direction:column}
-  .guestbook-btn{width:100%}
+@media(max-width:700px){
+:root{--bar:52px}
+#mbar{padding-inline:12px;grid-template-columns:30px minmax(0,1fr) 30px;gap:8px}
+.os{display:none}
+.q{font-size:.8rem;letter-spacing:0}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="grain"></div>
+<header id="mbar">
+  <span class="os">justmishchiefOS</span>
+  <span class="q">I’M NOT MUCH, BUT I’M ALL I HAVE</span>
+  <div class="r">
+    <span id="ck"></span>
+    <button id="th" aria-label="Switch light or dark theme"></button>
+  </div>
+</header>
 
-<div class="page">
-  <div class="glow glow-a"></div>
-  <div class="glow glow-b"></div>
-  <div class="glow glow-c"></div>
+<main id="desk">
+  <div class="vh">
+    <h1>justmishchief</h1>
+    <p>Mishika's corner of the internet. Mishika builds games, web toys and experiments.</p>
+  </div>
 
-  <nav class="nav">
-    <a href="#top" class="logo">justmishchief</a>
-    <div class="nav-links">
-      <a href="#about">about</a>
-      <a href="#work">work</a>
-      <a href="#contact">contact</a>
-      <button class="mode" id="modeBtn">light</button>
-    </div>
+  <nav class="home" aria-label="Apps">
+    <button class="ic" data-open="about"><span class="t">🌼</span><span class="l">about</span></button>
+    <button class="ic" data-open="work"><span class="t">🕹️</span><span class="l">projects</span></button>
+    <button class="ic" data-open="contact"><span class="t">✉️</span><span class="l">contact</span></button>
   </nav>
 
-  <main id="top">
+  <section class="win" hidden id="about" aria-label="About">
+    <div class="bar"><i></i><b>about</b><button class="x" aria-label="Close about"></button></div>
+    <div class="body">
+      <h2>Hi, I’m Mishika</h2>
+      <p>I make games and random little things for the web. I taught myself, and I’m still figuring a lot of it out.</p>
+      <p>This site is my little OS. Poke around.</p>
+    </div>
+  </section>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-inner">
-        <h1 class="hero-title">
-          <span class="line">just</span>
-          <span class="line shine">mishchief</span>
-        </h1>
-        <div class="hero-punchword">UNFILTERED</div>
+  <section class="win" hidden id="work" aria-label="Projects">
+    <div class="bar"><i></i><b>projects</b><button class="x" aria-label="Close projects"></button></div>
+    <div class="body">
+      <h2>Projects</h2>
+      <ul class="list">
+        <li>perfect day<small>a small browser game built on a canvas game loop</small><span class="lk"><a href="https://justmishchief.github.io/perfect-day-game/" target="_blank" rel="noopener">open ↗</a><a href="https://github.com/justmishchief/perfect-day-game" target="_blank" rel="noopener">repo</a></span></li>
+        <li>mini arcade<small>a collection of small arcade games in the browser. still adding more</small><span class="lk"><a href="https://mini-arcade-one.vercel.app/" target="_blank" rel="noopener">open ↗</a><a href="https://github.com/justmishchief/mini-arcade" target="_blank" rel="noopener">repo</a></span></li>
+        <li>photobooth<small>a photobooth in the browser</small><span class="lk"><a href="https://justmishchief-photobooth.vercel.app/" target="_blank" rel="noopener">open ↗</a><a href="https://github.com/justmishchief/justmishchief-photobooth" target="_blank" rel="noopener">repo</a></span></li>
+        <li>1869AC<small>a friend's project. i built the site and contributed</small><span class="lk"><a href="https://thepillu.site/" target="_blank" rel="noopener">open ↗</a><a href="https://github.com/1869AC/1869AC" target="_blank" rel="noopener">repo</a></span></li>
+        <li>stack attack<small>a game where u have to stack pancakes</small><span class="lk"><a href="https://justmishchief.itch.io/stack-attack" target="_blank" rel="noopener">open ↗</a><a href="https://github.com/justmishchief/stack-attack" target="_blank" rel="noopener">repo</a></span></li>
+      </ul>
+    </div>
+  </section>
 
-        <div class="hero-object profile-object">
-          <div class="profile-top">
-            <div class="profile-avatar">M</div>
-            <div>
-              <div class="profile-name">Mishika</div>
-              <div class="profile-handle">@justmishchief</div>
-            </div>
-          </div>
-          <div class="profile-rule"></div>
-          <span class="profile-tag">curious</span>
-          <span class="profile-tag">chaotic</span>
-          <span class="profile-tag">lazy</span>
-        </div>
-
-        <div class="hero-object code-object">
-          <div class="window-bar">
-            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-          </div>
-          <div class="code-body">
-            <div><span class="c-pink">const</span> brain = {</div>
-            <div>&nbsp;&nbsp;interests: <span class="c-white">"infinite"</span>,</div>
-            <div>&nbsp;&nbsp;action: <span class="c-blue">"tomorrow"</span>,</div>
-            <div>&nbsp;&nbsp;nap: <span class="c-white">true</span></div>
-            <div>};</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section reveal" id="about">
-      <div class="section-inner">
-        <div class="about-box">
-          <div class="about-content">
-            <div class="section-label">01 / profile</div>
-            <h2 class="about-title">WHO IS<br>MISHIKA?</h2>
-            <div class="about-copy">
-              <p>A girl with way too much on her plate, yet somehow she ends up putting everything on hold.</p>
-              <p>Countless active interests, zero patience, and a constant habit of overthinking every detail. The motivation arrives in intense midnight bursts right before vanishing completely into pure rest mode.</p>
-            </div>
-          </div>
-          <div class="about-window">
-            <div class="window-header">
-              <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-            </div>
-            <div class="about-window-body">
-              <div class="about-avatar">M</div>
-              <div class="about-name">Mishika</div>
-              <div class="about-handle">justmishchief</div>
-              <div class="about-mini-copy">interested in virtually everything, committed to staying asleep first.</div>
-              <div class="about-tags">
-                <span class="about-tag">active mind</span>
-                <span class="about-tag">procrastinator</span>
-                <span class="about-tag">overthinker</span>
-                <span class="about-tag">curious</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section class="section work reveal" id="work">
-      <div class="section-inner">
-        <div class="work-intro">
-          <div class="section-label">02 / experiments</div>
-          <h2 class="work-title">THINGS<br>I MADE</h2>
-        </div>
-
-        <div class="work-stage">
-          <div class="work-heading">
-            <div class="section-label">recent builds</div>
-            <h3>SOME WORK<br>SOME DELETED<br>WHO CARES?</h3>
-          </div>
-
-          <div class="work-grid">
-
-            <a class="proj" href="https://justmishchief.xyz/" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">justmishchief.xyz</div>
-                    <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">my little internet. this portfolio.</p>
-                <span class="proj-status">live</span>
-              </div>
-            </a>
-
-            <a class="proj" href="https://justmishchief.github.io/perfect-day-game/" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">perfect day</div>
-                    <div class="tech-stack"><span class="tech-tag">Canvas API</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Game Loop</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">a small browser game built on a canvas game loop.</p>
-                <span class="proj-status">live</span>
-              </div>
-            </a>
-
-            <a class="proj" href="https://justmishchief.github.io/mini-arcade/" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">mini arcade</div>
-                    <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">a collection of small arcade games in the browser. still adding more.</p>
-                <span class="proj-status">live · still building</span>
-              </div>
-            </a>
-
-            <a class="proj" href="https://github.com/justmishchief/diner-duo" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">diner duo</div>
-                    <div class="tech-stack"><span class="tech-tag">Godot</span><span class="tech-tag">GDScript</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">a co-op diner game made for Hack Club Third Space.</p>
-                <span class="proj-status wip">work in progress</span>
-              </div>
-            </a>
-
-            <a class="proj" href="https://github.com/justmishchief/petal" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">petal</div>
-                    <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">React</span><span class="tech-tag">JavaScript</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">still taking shape.</p>
-                <span class="proj-status wip">work in progress</span>
-              </div>
-            </a>
-
-            <a class="proj" href="https://github.com/justmishchief/photobooth" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">photobooth</div>
-                    <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">a photobooth in the browser.</p>
-                <span class="proj-status wip">work in progress</span>
-              </div>
-            </a>
-
-            <a class="proj" href="https://github.com/1869AC/1869AC" target="_blank" rel="noopener">
-              <div class="proj-body">
-                <div class="proj-top">
-                  <div>
-                    <div class="proj-name">1869AC</div>
-                    <div class="tech-stack"><span class="tech-tag">React</span></div>
-                  </div>
-                  <div class="project-arrow">↗</div>
-                </div>
-                <p class="proj-desc">a friend's project. i built the site and contributed.</p>
-                <span class="proj-status wip">work in progress</span>
-              </div>
-            </a>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section internet reveal" id="contact">
-      <div class="section-inner">
-        <div class="internet-box">
-          <div class="find-header">
-            <div class="section-label">03 / network</div>
-            <h2>FIND ME<br>IN THE WILD</h2>
-            <p class="find-sub">Available whenever procrastination allows.</p>
-            <p class="find-hint">hover to pause the orbit ↻</p>
-          </div>
-
-          <div class="orbit">
-            <div class="orbit-ring o1"></div>
-            <div class="orbit-ring o2"></div>
-            <div class="orbit-core">
-              <div class="core-symbol">★</div>
-              <div class="core-name">MISHIKA</div>
-              <div class="core-small">@justmishchief</div>
-            </div>
-            <div class="orbit-track">
-              <div class="orb" style="--a:-135deg"><div class="orb-in"><a class="orb-card" href="https://github.com/justmishchief" target="_blank" rel="noopener"><span class="orb-icon">⌘</span><span><span class="orb-name">GitHub ↗</span><span class="orb-sub">code &amp; chaos</span></span></a></div></div>
-              <div class="orb" style="--a:-45deg"><div class="orb-in"><a class="orb-card" href="https://hackclub.enterprise.slack.com/team/U0BBNTHLJMR" target="_blank" rel="noopener"><span class="orb-icon">✣</span><span><span class="orb-name">Slack ↗</span><span class="orb-sub">hack club</span></span></a></div></div>
-              <div class="orb" style="--a:45deg"><div class="orb-in"><a class="orb-card" href="https://discord.com/users/1509588661098909778" target="_blank" rel="noopener"><span class="orb-icon">◉</span><span><span class="orb-name">Discord ↗</span><span class="orb-sub">say hi</span></span></a></div></div>
-              <div class="orb" style="--a:135deg"><div class="orb-in"><a class="orb-card" href="https://www.linkedin.com/in/mishika-73120b42a" target="_blank" rel="noopener"><span class="orb-icon">in</span><span><span class="orb-name">LinkedIn ↗</span><span class="orb-sub">the serious one</span></span></a></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GUESTBOOK -->
-    <section class="guestbook-section reveal">
-      <div class="guestbook-box">
-        <div class="guestbook-title">LEAVE YOUR MARK</div>
-        <p class="guestbook-desc">Visiting? Drop your name or a quick note. Only I can see this log.</p>
-        <form class="guestbook-form" id="guestbookForm">
-          <input type="text" name="visitor_name" class="guestbook-input" placeholder="your name or a random thought" required autocomplete="off">
-          <button type="submit" class="guestbook-btn">drop it ↘</button>
-        </form>
-        <div class="guestbook-status" id="guestbookStatus">seen. thanks for stopping by ★</div>
-      </div>
-    </section>
-
-    <!-- MINDSET -->
-    <section class="mindset reveal">
-      <div class="mindset-inner">
-        <div class="mindset-symbol">★</div>
-        <h2>I AM NOT MUCH<br>BUT I AM ALL I HAVE</h2>
-        <p>mindset</p>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer reveal">
-      <div class="footer-box">
-        <h2>SEE YOU<br>AROUND</h2>
-        <div class="footer-bottom">That is all for now.<br>Feel free to reach out anytime.</div>
-      </div>
-      <div class="credits">MADE WITH LOVE BY MISHIKA</div>
-    </footer>
-  </main>
-</div>
+  <section class="win" hidden id="contact" aria-label="Contact">
+    <div class="bar"><i></i><b>contact</b><button class="x" aria-label="Close contact"></button></div>
+    <div class="body">
+      <h2>Contact</h2>
+      <p>Same handle everywhere: <span class="u">justmishchief</span></p>
+      <ul class="list">
+        <li>github<a href="https://github.com/justmishchief" target="_blank" rel="noopener">github.com/justmishchief</a></li>
+        <li>instagram<a href="https://www.instagram.com/justmishchief" target="_blank" rel="noopener">instagram.com/justmishchief</a></li>
+        <li>linkedin<a href="https://www.linkedin.com/in/mishika-73120b42a" target="_blank" rel="noopener">linkedin.com/in/mishika-73120b42a</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
 
 <script>
-const modeBtn=document.getElementById("modeBtn");
-modeBtn.addEventListener("click",()=>{
-  document.body.classList.toggle("light");
-  modeBtn.textContent=document.body.classList.contains("light")?"dark":"light";
-});
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const mob=matchMedia('(max-width:1100px)'),wins=all('.win'),root=document.documentElement;
+const P=[[.14,.13],[.46,.11],[.18,.42]];
+let z=10;
+const mark=()=>all('.ic').forEach(b=>b.classList.toggle('on',!document.getElementById(b.dataset.open).hidden));
+function foc(w){w.style.zIndex=++z;mark()}
+function put(w){if(mob.matches||w.dataset.p)return;const i=wins.indexOf(w);w.style.left=Math.max(8,Math.min(P[i][0]*innerWidth,innerWidth-w.offsetWidth-12))+'px';w.style.top=Math.max(72,Math.min(P[i][1]*innerHeight,innerHeight-w.offsetHeight-12))+'px';w.dataset.p=1}
+function openW(id){const w=document.getElementById(id);if(!w||!w.classList.contains('win'))return;w.hidden=false;put(w);foc(w)}
+function closeW(w){w.hidden=true;mark()}
+function go(id){
+  const w=document.getElementById(id);
+  if(mob.matches){try{location.hash=id}catch(e){openW(id)}openW(id)}
+  else if(w.hidden){openW(id);try{history.replaceState(null,'','#'+id)}catch(e){}}
+  else closeW(w);
+}
+function layout(){wins.forEach(w=>{delete w.dataset.p;w.style.left=w.style.top='';closeW(w)})}
+addEventListener('hashchange',()=>{if(mob.matches)wins.forEach(closeW);openW(location.hash.slice(1))});
+mob.addEventListener('change',layout);
 
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")});
-},{threshold:.1});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-
-const profile=document.querySelector(".profile-object");
-const code=document.querySelector(".code-object");
-window.addEventListener("mousemove",event=>{
-  if(window.innerWidth<950||!profile||!code)return;
-  const x=(event.clientX/window.innerWidth)-.5;
-  const y=(event.clientY/window.innerHeight)-.5;
-  profile.style.marginLeft=`${x*10}px`;
-  profile.style.marginTop=`${y*8}px`;
-  code.style.marginRight=`${x*10}px`;
-  code.style.marginTop=`${y*8}px`;
-});
-
-const guestbookForm=document.getElementById("guestbookForm");
-const guestbookStatus=document.getElementById("guestbookStatus");
-guestbookForm.addEventListener("submit",async e=>{
-  e.preventDefault();
-  const input=guestbookForm.querySelector("input");
-  const note=input.value.trim();
-  if(!note)return;
-  try{
-    await fetch("https://api.web3forms.com/submit",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        access_key:"e1cd2983-debc-43ef-ab96-e36d4d94748a",
-        message:`Visitor Note: ${note}`,
-        from_name:"justmishchief visitor"
-      })
-    });
-  }catch(err){}
-  input.value="";
-  guestbookStatus.style.display="block";
-  setTimeout(()=>{guestbookStatus.style.display="none"},4000);
-});
-
-document.querySelectorAll('a[href^="#"]').forEach(link=>{
-  link.addEventListener("click",event=>{
-    const target=document.querySelector(link.getAttribute("href"));
-    if(target){event.preventDefault();target.scrollIntoView({behavior:"smooth",block:"start"})}
+wins.forEach(w=>{
+  w.addEventListener('pointerdown',()=>foc(w));
+  w.querySelector('.x').onclick=()=>{if(mob.matches&&location.hash){try{history.back();return}catch(e){}}closeW(w)};
+  const bar=w.querySelector('.bar');
+  bar.addEventListener('pointerdown',e=>{
+    if(mob.matches||e.target.closest('button'))return;
+    const sx=e.clientX-w.offsetLeft,sy=e.clientY-w.offsetTop;
+    bar.setPointerCapture(e.pointerId);
+    const mv=ev=>{w.style.left=Math.max(0,Math.min(innerWidth-80,ev.clientX-sx))+'px';w.style.top=Math.max(62,Math.min(innerHeight-60,ev.clientY-sy))+'px'};
+    bar.addEventListener('pointermove',mv);
+    bar.addEventListener('pointerup',()=>bar.removeEventListener('pointermove',mv),{once:true});
   });
 });
+all('[data-open]').forEach(b=>b.onclick=()=>go(b.dataset.open));
+
+layout();
+if(location.hash)openW(location.hash.slice(1));
+
+const ck=$('#ck'),tick=()=>ck.textContent=new Date().toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+tick();setInterval(tick,30000);
+
+let th;try{th=localStorage.getItem('th')}catch(e){}
+th=th||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');
+root.dataset.theme=th;
+$('#th').onclick=()=>{th=th==='dark'?'light':'dark';root.dataset.theme=th;try{localStorage.setItem('th',th)}catch(e){}};
 </script>
 </body>
 </html>
